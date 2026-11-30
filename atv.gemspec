@@ -1,24 +1,31 @@
-# coding: utf-8
-lib = File.expand_path('../lib', __FILE__)
-$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
-require 'atv/version'
+# frozen_string_literal: true
+
+require_relative "lib/atv/version"
 
 Gem::Specification.new do |spec|
-  spec.name          = "atv"
-  spec.version       = Atv::VERSION
-  spec.authors       = ["Kelly Felkins"]
-  spec.email         = ["kelly@restlater.com"]
-  spec.summary       = "Read Ascii Table Values"
-  spec.description   = "Read data from an ascii table."
-  spec.homepage      = "https://github.com/kellyfelkins/atv"
-  spec.license       = "MIT"
+  spec.name = "atv"
+  spec.version = Atv::VERSION
+  spec.authors = ["Kelly Felkins"]
+  spec.email = ["kelly@restlater.com"]
 
-  spec.files         = `git ls-files -z`.split("\x0")
-  spec.executables   = spec.files.grep(%r{^bin/}) { |f| File.basename(f) }
-  spec.test_files    = spec.files.grep(%r{^(test|spec|features)/})
+  spec.summary = "Read ASCII table values"
+  spec.description = "Read data from an ASCII table into CSV rows."
+  spec.homepage = "https://github.com/kellyfelkins/atv"
+  spec.license = "MIT"
+  spec.required_ruby_version = ">= 3.1"
+
+  spec.metadata = {
+    "bug_tracker_uri" => "https://github.com/kellyfelkins/atv/issues",
+    "homepage_uri" => spec.homepage,
+    "rubygems_mfa_required" => "true",
+    "source_code_uri" => spec.homepage
+  }
+
+  spec.files = Dir["lib/**/*.rb", "LICENSE.txt", "README.md"]
   spec.require_paths = ["lib"]
 
-  spec.add_development_dependency "bundler", "~> 1.7"
-  spec.add_development_dependency "rake", "~> 10.0"
-  spec.add_development_dependency "minitest", "~> 5"
+  spec.add_dependency "csv", ">= 3.0", "< 4.0"
+
+  spec.add_development_dependency "minitest", ">= 5.16", "< 7"
+  spec.add_development_dependency "rake", ">= 13.0", "< 14"
 end

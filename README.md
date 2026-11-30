@@ -27,32 +27,40 @@ or, _without_ separators, like this:
 In [Ascii Tables For Clearer Testing][1] I discuss using ascii tables to improve comprehension
 of software tests.
 
-[1]: https://punctuatedproductivity.wordpress.com/2016/02/02/ascii-tables-for-clearer-testing/
+[1]: https://kellyfelkins.github.io/ascii-tables-for-clearer-testing/
 
 This gem was originally created when I worked at Indiegogo. Indiegogo has graciously transferred ownership of the 
 gem to me so that I can maintain it going forward. 
+
+## Requirements
+
+ATV requires Ruby 3.1 or newer.
 
 ## Installation
 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'atv'
+gem "atv"
 ```
 
 And then execute:
 
-    $ bundle
+```console
+$ bundle install
+```
 
-Or install it yourself as:
+Or install it directly:
 
-    $ gem install atv
+```console
+$ gem install atv
+```
 
 ## Usage
 
 Rows are returned or yielded as [CSV::Row][2] objects.
 
-[2]: http://www.ruby-doc.org/stdlib/libdoc/csv/rdoc/CSV/Row.html
+[2]: https://ruby-doc.org/stdlib/libdoc/csv/rdoc/CSV/Row.html
 
 <pre>
 |-----------------------+------------------------------+-----------------------------------|
@@ -84,15 +92,19 @@ Rows are returned or yielded as [CSV::Row][2] objects.
 **Reading a String**
 
 ```ruby
+require "atv"
+
 atv = ATV.from_string(string)
 atv.each do |row|
   # use row here...
 end
 ```
 
-**Reading from am IO object**
+**Reading from an IO object**
 
 ```ruby
+require "atv"
+
 atv = ATV.new(io)
 atv.each do |row|
   # use row here...
